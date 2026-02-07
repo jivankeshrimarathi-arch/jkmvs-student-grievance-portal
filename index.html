@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>विद्यार्थी तक्रार निवारण पोर्टल - जीवन केशरी मराठी विद्यार्थी समूह, नाशिक</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Khand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function(){
+            emailjs.init("FvDoq7nqo1sqJ2OIW");
+        })();
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Mukta', sans-serif;
+            background: linear-gradient(135deg, #fef5f5 0%, #fff8f8 50%, #fef5f5 100%);
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        /* Letterhead Section */
+        .letterhead {
+            background: white;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .letterhead-content {
+            position: relative;
+            z-index: 1;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .letterhead-image {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Portal Title - Removed */
+
+        /* Main Container */
+        .container {
+            max-width: 950px;
+            margin: 35px auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(196, 30, 58, 0.12);
+            overflow: hidden;
+            border: 1px solid rgba(196, 30, 58, 0.1);
+        }
+
+        /* Notice Box */
+        .notice-box {
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFFEF0 100%);
+            border-left: 6px solid #E63946;
+            border-right: 1px solid rgba(196, 30, 58, 0.1);
+            padding: 25px;
+            margin: 30px;
+            border-radius: 8px;
+            box-shadow: 0 3px 12px rgba(196, 30, 58, 0.08);
+        }
+
+        .notice-title {
+            font-family: 'Khand', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #C41E3A;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notice-icon {
+            font-size: 26px;
+        }
+
+        .notice-text {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #444;
+            margin-bottom: 12px;
+        }
+
+        .notice-highlight {
+            background: linear-gradient(135deg, #C41E3A 0%, #E63946 100%);
+            color: white;
+            padding: 15px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.25);
+        }
+
+        /* Form Section */
+        .form-section {
+            padding: 35px 30px;
+            background: linear-gradient(to bottom, #ffffff, #fefefe);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 35px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ffe6e6;
+        }
+
+        .form-header h2 {
+            font-family: 'Khand', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #C41E3A;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #2d2d2d;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .required {
+            color: #E63946;
+            font-weight: 700;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e8e8e8;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Mukta', sans-serif;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            color: #333;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #E63946;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.08);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        /* Submit Button */
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px dashed #ffe6e6;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #C41E3A 0%, #E63946 100%);
+            color: white;
+            border: none;
+            padding: 18px 70px;
+            font-size: 20px;
+            font-weight: 700;
+            font-family: 'Khand', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 25px rgba(196, 30, 58, 0.35);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(196, 30, 58, 0.45);
+            background: linear-gradient(135deg, #D02040 0%, #F04555 100%);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
+            color: #f0f0f0;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            font-family: 'Khand', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #FFD700;
+        }
+
+        .footer-info {
+            margin: 12px 0;
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        .footer-email {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .footer-email:hover {
+            color: #FFF;
+            text-decoration: underline;
+        }
+
+        .footer-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+            margin: 22px 0;
+        }
+
+        .footer-rights {
+            font-size: 14px;
+            opacity: 0.85;
+            margin-top: 18px;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-content {
+            background: white;
+            padding: 30px 50px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #E63946;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                margin: 25px 15px;
+                border-radius: 10px;
+            }
+
+            .form-section {
+                padding: 25px 20px;
+            }
+
+            .notice-box {
+                margin: 25px 20px;
+                padding: 20px;
+            }
+
+            .submit-btn {
+                padding: 16px 50px;
+                font-size: 18px;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-header h2 {
+                font-size: 24px;
+            }
+
+            .notice-title {
+                font-size: 19px;
+            }
+
+            .notice-text {
+                font-size: 15px;
+            }
+
+            .submit-btn {
+                padding: 15px 40px;
+                font-size: 17px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            animation: fadeIn 0.7s ease-out;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #28a745, #34ce57);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        .success-message.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p style="font-size: 18px; font-weight: 600; color: #C41E3A;">तक्रार सादर करत आहे...</p>
+            <p style="font-size: 14px; color: #666; margin-top: 10px;">कृपया प्रतीक्षा करा</p>
+        </div>
+    </div>
+
+    <!-- Letterhead -->
+    <div class="letterhead">
+        <div class="letterhead-content">
+            <img src="https://theoretical-blue-w1iq9qneqw.edgeone.app/IMG-20251026-WA0020.jpg" 
+                 alt="जीवन केशरी मराठी विद्यार्थी समूह, नाशिक - अधिकृत लेटरहेड" 
+                 class="letterhead-image"
+                 onerror="this.style.display='none';">
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage"></div>
+
+        <!-- Notice Box -->
+        <div class="notice-box">
+            <div class="notice-title">
+                <span class="notice-icon">⚠️</span>
+                महत्त्वाची सूचना
+            </div>
+            <div class="notice-text">
+                <strong>• सर्व प्रकारच्या विद्यार्थी तक्रारी स्वीकारल्या जातात.</strong><br>
+                • शैक्षणिक गैरव्यवहार, अन्याय, भेदभाव, शुल्क समस्या, सुविधांचा अभाव इ. संदर्भातील तक्रारी या पोर्टलवर नोंदवा.<br>
+                • RTI संदर्भ, सरकारी अधिकारी आणि माध्यमांसाठी योग्य दस्तऐवजीकरण केले जाईल.
+            </div>
+            <div class="notice-highlight">
+                ⚡ विद्यार्थांच्या तक्रारी प्राप्त झाल्यानंतर पडताळणी करून शालेय शिक्षण विभागाकडे हस्तांतरित करण्यात येईल.
+            </div>
+        </div>
+
+
+
+        <!-- Form Section -->
+        <div class="form-section">
+            <div class="form-header">
+                <h2>तक्रार नोंदणी फॉर्म</h2>
+                <p>कृपया खालील माहिती अचूक भरा</p>
+            </div>
+
+            <form id="grievanceForm" onsubmit="return handleSubmit(event)">
+                <!-- Student Details -->
+                <div class="form-group">
+                    <label for="studentName">विद्यार्थ्याचे संपूर्ण नाव <span class="required">*</span></label>
+                    <input type="text" id="studentName" name="studentName" required placeholder="उदा. राज कुमार शर्मा">
+                </div>
+
+                <div class="form-group">
+                    <label for="fatherName">वडिलांचे नाव <span class="required">*</span></label>
+                    <input type="text" id="fatherName" name="fatherName" required placeholder="उदा. श्री रमेश शर्मा">
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">मोबाईल नंबर <span class="required">*</span></label>
+                    <input type="tel" id="mobile" name="mobile" required pattern="[0-9]{10}" placeholder="10 अंकी मोबाईल नंबर">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">ई-मेल आयडी</label>
+                    <input type="email" id="email" name="email" placeholder="example@email.com (पर्यायी)">
+                </div>
+
+                <div class="form-group">
+                    <label for="class">इयत्ता/वर्ग <span class="required">*</span></label>
+                    <select id="class" name="class" required>
+                        <option value="">निवडा</option>
+                        <option value="१ली">१ली</option>
+                        <option value="२री">२री</option>
+                        <option value="३री">३री</option>
+                        <option value="४थी">४थी</option>
+                        <option value="५वी">५वी</option>
+                        <option value="६वी">६वी</option>
+                        <option value="७वी">७वी</option>
+                        <option value="८वी">८वी</option>
+                        <option value="९वी">९वी</option>
+                        <option value="१०वी">१०वी</option>
+                        <option value="११वी">११वी</option>
+                        <option value="१२वी">१२वी</option>
+                        <option value="पदवी प्रथम वर्ष">पदवी प्रथम वर्ष</option>
+                        <option value="पदवी द्वितीय वर्ष">पदवी द्वितीय वर्ष</option>
+                        <option value="पदवी तृतीय वर्ष">पदवी तृतीय वर्ष</option>
+                        <option value="इतर">इतर</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="schoolName">शाळा/महाविद्यालयाचे नाव <span class="required">*</span></label>
+                    <input type="text" id="schoolName" name="schoolName" required placeholder="संपूर्ण नाव लिहा">
+                </div>
+
+                <div class="form-group">
+                    <label for="location">शाळेचे ठिकाण (गाव/शहर) <span class="required">*</span></label>
+                    <input type="text" id="location" name="location" required placeholder="उदा. नाशिक, मुंबई">
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintType">तक्रारीचा प्रकार <span class="required">*</span></label>
+                    <select id="complaintType" name="complaintType" required>
+                        <option value="">निवडा</option>
+                        <option value="शैक्षणिक गैरव्यवहार">शैक्षणिक गैरव्यवहार</option>
+                        <option value="शुल्क समस्या">शुल्क समस्या</option>
+                        <option value="भेदभाव">भेदभाव</option>
+                        <option value="मूलभूत सुविधांचा अभाव">मूलभूत सुविधांचा अभाव</option>
+                        <option value="शिक्षक-विद्यार्थी संबंध">शिक्षक-विद्यार्थी संबंध</option>
+                        <option value="शारीरिक शिक्षा">शारीरिक शिक्षा</option>
+                        <option value="परीक्षा अनियमितता">परीक्षा अनियमितता</option>
+                        <option value="प्रवेश समस्या">प्रवेश समस्या</option>
+                        <option value="इतर">इतर</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintDate">घटनेची तारीख</label>
+                    <input type="date" id="complaintDate" name="complaintDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="complaint">तक्रारीचा तपशील <span class="required">*</span></label>
+                    <textarea id="complaint" name="complaint" required placeholder="कृपया तुमची तक्रार सविस्तर लिहा. काय घडले, कधी घडले, कोण संबंधित आहे इ. माहिती द्या."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="expectedAction">अपेक्षित कार्यवाही</label>
+                    <textarea id="expectedAction" name="expectedAction" placeholder="तुम्हाला या प्रकरणात कोणती कार्यवाही अपेक्षित आहे ते लिहा"></textarea>
+                </div>
+
+                <!-- Submit Section -->
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn" id="submitBtn">तक्रार सादर करा</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-title">संपर्क माहिती</div>
+            <div class="footer-info">
+                <strong>जीवन केशरी मराठी विद्यार्थी समूह, नाशिक</strong><br>
+                विद्यार्थी हक्क संरक्षण व शैक्षणिक सक्रियता संघटना<br>
+                📧 ई-मेल: <a href="mailto:jivankeshrimarathi@gmail.com" class="footer-email">jivankeshrimarathi@gmail.com</a><br>
+                📞 संपर्क: RTI आणि शासकीय संदर्भासाठी उपलब्ध
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-rights">
+                © 2025 जीवन केशरी मराठी विद्यार्थी समूह, नाशिक | सर्व हक्क राखीव<br>
+                विद्यार्थी अधिकार | शिक्षण न्याय | सामाजिक बदल
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            // Show loading overlay
+            document.getElementById('loadingOverlay').classList.add('active');
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Generate complaint reference number
+            const complaintRef = 'JKMVS/' + Date.now();
+            
+            // Get current date and time in Indian format
+            const now = new Date();
+            const options = { 
+                timeZone: 'Asia/Kolkata',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            };
+            const submissionDate = now.toLocaleString('mr-IN', options);
+            
+            // Prepare email template parameters
+            const templateParams = {
+                complaint_ref: complaintRef,
+                student_name: data.studentName,
+                father_name: data.fatherName,
+                mobile: data.mobile,
+                email: data.email || 'प्रदान केलेले नाही',
+                class: data.class,
+                school_name: data.schoolName,
+                location: data.location,
+                complaint_type: data.complaintType,
+                complaint_date: data.complaintDate || 'नमूद केलेले नाही',
+                complaint_details: data.complaint,
+                expected_action: data.expectedAction || 'नमूद केलेले नाही',
+                submission_date: submissionDate
+            };
+            
+            // Disable submit button
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            
+            // Send email using EmailJS
+            emailjs.send('service_jkmvs', 'template_ubzqu7u', templateParams)
+                .then(function(response) {
+                    console.log('SUCCESS!', response.status, response.text);
+                    
+                    // Hide loading overlay
+                    document.getElementById('loadingOverlay').classList.remove('active');
+                    
+                    // Show success message
+                    const successMsg = document.getElementById('successMessage');
+                    successMsg.innerHTML = `
+                        <div style="font-size: 24px; margin-bottom: 10px;">✅</div>
+                        <div style="font-size: 20px; margin-bottom: 10px;">तक्रार यशस्वीरित्या नोंदवली गेली!</div>
+                        <div style="font-size: 16px; margin-top: 15px;">
+                            <strong>तक्रार क्रमांक:</strong> ${complaintRef}<br>
+                            <strong>ई-मेल पाठवले:</strong> jivankeshrimarathi@gmail.com
+                        </div>
+                        <div style="font-size: 14px; margin-top: 15px; opacity: 0.95;">
+                            तक्रार पडताळणी करून शालेय शिक्षण विभागाकडे हस्तांतरित करण्यात येईल.<br>
+                            धन्यवाद!
+                        </div>
+                    `;
+                    successMsg.classList.add('active');
+                    
+                    // Reset form
+                    event.target.reset();
+                    
+                    // Scroll to success message
+                    successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    // Re-enable button
+                    submitBtn.disabled = false;
+                    
+                    // Hide success message after 10 seconds
+                    setTimeout(function() {
+                        successMsg.classList.remove('active');
+                    }, 10000);
+                    
+                }, function(error) {
+                    console.error('FAILED...', error);
+                    
+                    // Hide loading overlay
+                    document.getElementById('loadingOverlay').classList.remove('active');
+                    
+                    // Show error message
+                    alert('❌ तक्रार सादर करताना त्रुटी झाली!\n\n' +
+                          'कृपया पुन्हा प्रयत्न करा किंवा थेट संपर्क साधा:\n' +
+                          'jivankeshrimarathi@gmail.com\n\n' +
+                          'त्रुटी माहिती: ' + (error.text || 'Unknown error'));
+                    
+                    // Re-enable button
+                    submitBtn.disabled = false;
+                });
+            
+            return false;
+        }
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Form validation enhancement
+        document.getElementById('mobile').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+        });
+
+        // Auto-hide success message on scroll
+        window.addEventListener('scroll', function() {
+            const successMsg = document.getElementById('successMessage');
+            if (successMsg.classList.contains('active')) {
+                const rect = successMsg.getBoundingClientRect();
+                if (rect.bottom < 0 || rect.top > window.innerHeight) {
+                    successMsg.classList.remove('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
